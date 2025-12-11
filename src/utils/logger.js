@@ -29,7 +29,7 @@ export const logger = {
    * Log debug level message
    */
   debug: (message, data = {}) => {
-    if (process.env.DEBUG === 'true') {
+    if (process.env.DEBUG === "true") {
       console.log(`[DEBUG] ${new Date().toISOString()} - ${message}`, data);
     }
   },
@@ -38,7 +38,7 @@ export const logger = {
    * Log request
    */
   request: (method, path, status = null) => {
-    const statusText = status ? ` - ${status}` : '';
+    const statusText = status ? ` - ${status}` : "";
     logger.info(`${method} ${path}${statusText}`);
   },
 };

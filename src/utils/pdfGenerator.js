@@ -1,7 +1,7 @@
-import PDFDocument from 'pdfkit';
-import fs from 'fs/promises';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import PDFDocument from "pdfkit";
+import fs from "fs/promises";
+import path from "path";
+import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,7 +15,7 @@ export const pdfGenerator = {
    * Ensure invoices directory exists
    */
   ensureInvoicesDir: async () => {
-    const invoicesDir = path.join(__dirname, '..', '..', 'invoices');
+    const invoicesDir = path.join(__dirname, "..", "..", "invoices");
     try {
       await fs.access(invoicesDir);
     } catch {
@@ -32,55 +32,55 @@ export const pdfGenerator = {
     return new Promise((resolve, reject) => {
       try {
         const fileName = `invoice-${invoiceData.invoiceNumber}.pdf`;
-        const filePath = path.join(__dirname, '..', '..', 'invoices', fileName);
+        const filePath = path.join(__dirname, "..", "..", "invoices", fileName);
 
         const doc = new PDFDocument({
           margin: 50,
-          size: 'A4',
+          size: "A4",
         });
 
         const stream = fs.createWriteStream(filePath);
         doc.pipe(stream);
 
         // Header
-        doc.fontSize(28).font('Helvetica-Bold').text('INVOICE', 50, 50);
+        doc.fontSize(28).font("Helvetica-Bold").text("INVOICE", 50, 50);
 
         // Company Info (left side)
         doc
           .fontSize(10)
-          .font('Helvetica')
-          .text('Invoice Maker Company', 50, 100)
-          .text('123 Business Street', 50, 115)
-          .text('Business City, BC 12345', 50, 130)
-          .text('contact@invoicemaker.com', 50, 145)
-          .text('(555) 123-4567', 50, 160);
+          .font("Helvetica")
+          .text("Invoice Maker Company", 50, 100)
+          .text("123 Business Street", 50, 115)
+          .text("Business City, BC 12345", 50, 130)
+          .text("contact@invoicemaker.com", 50, 145)
+          .text("(555) 123-4567", 50, 160);
 
         // Invoice details (right side)
         const rightX = 400;
         doc
           .fontSize(10)
-          .font('Helvetica-Bold')
-          .text('Invoice Number:', rightX, 100)
-          .font('Helvetica')
+          .font("Helvetica-Bold")
+          .text("Invoice Number:", rightX, 100)
+          .font("Helvetica")
           .text(invoiceData.invoiceNumber, rightX + 120, 100)
-          .font('Helvetica-Bold')
-          .text('Invoice Date:', rightX, 125)
-          .font('Helvetica')
+          .font("Helvetica-Bold")
+          .text("Invoice Date:", rightX, 125)
+          .font("Helvetica")
           .text(invoiceData.invoiceDate, rightX + 120, 125)
-          .font('Helvetica-Bold')
-          .text('Invoice ID:', rightX, 150)
-          .font('Helvetica')
+          .font("Helvetica-Bold")
+          .text("Invoice ID:", rightX, 150)
+          .font("Helvetica")
           .text(invoiceData.id, rightX + 120, 150);
 
         // Bill To section
         doc
           .fontSize(12)
-          .font('Helvetica-Bold')
-          .text('BILL TO:', 50, 210)
+          .font("Helvetica-Bold")
+          .text("BILL TO:", 50, 210)
           .fontSize(10)
-          .font('Helvetica')
+          .font("Helvetica")
           .text(invoiceData.customerName, 50, 230)
-          .text(invoiceData.customerEmail || '', 50, 245);
+          .text(invoiceData.customerEmail || "", 50, 245);
 
         // Divider line
         doc.moveTo(50, 270).lineTo(550, 270).stroke();
@@ -97,14 +97,28 @@ export const pdfGenerator = {
 
         doc
           .fontSize(11)
-          .font('Helvetica-Bold')
-          .text('Description', tableLeft, tableTop)
-          .text('Quantity', tableLeft + colWidths.description, tableTop)
-          .text('Unit Price', tableLeft + colWidths.description + colWidths.quantity, tableTop)
-          .text('Total', tableLeft + colWidths.description + colWidths.quantity + colWidths.unitPrice, tableTop);
+          .font("Helvetica-Bold")
+          .text("Description", tableLeft, tableTop)
+          .text("Quantity", tableLeft + colWidths.description, tableTop)
+          .text(
+            "Unit Price",
+            tableLeft + colWidths.description + colWidths.quantity,
+            tableTop
+          )
+          .text(
+            "Total",
+            tableLeft +
+              colWidths.description +
+              colWidths.quantity +
+              colWidths.unitPrice,
+            tableTop
+          );
 
         // Divider line
-        doc.moveTo(50, tableTop + 20).lineTo(550, tableTop + 20).stroke();
+        doc
+          .moveTo(50, tableTop + 20)
+          .lineTo(550, tableTop + 20)
+          .stroke();
 
         // Table content (items)
         let yPosition = tableTop + 35;
@@ -115,14 +129,29 @@ export const pdfGenerator = {
 
           doc
             .fontSize(10)
-            .font('Helvetica')
+            .font("Helvetica")
             .text(item.description, tableLeft, yPosition, {
               width: colWidths.description - 10,
               ellipsis: true,
             })
-            .text(item.quantity.toString(), tableLeft + colWidths.description, yPosition)
-            .text(`$${item.unitPrice.toFixed(2)}`, tableLeft + colWidths.description + colWidths.quantity, yPosition)
-            .text(`$${itemTotal}`, tableLeft + colWidths.description + colWidths.quantity + colWidths.unitPrice, yPosition);
+            .text(
+              item.quantity.toString(),
+              tableLeft + colWidths.description,
+              yPosition
+            )
+            .text(
+              `$${item.unitPrice.toFixed(2)}`,
+              tableLeft + colWidths.description + colWidths.quantity,
+              yPosition
+            )
+            .text(
+              `$${itemTotal}`,
+              tableLeft +
+                colWidths.description +
+                colWidths.quantity +
+                colWidths.unitPrice,
+              yPosition
+            );
 
           yPosition += lineHeight;
         });
@@ -131,7 +160,10 @@ export const pdfGenerator = {
         doc.moveTo(50, yPosition).lineTo(550, yPosition).stroke();
 
         // Calculate totals
-        const subtotal = invoiceData.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
+        const subtotal = invoiceData.items.reduce(
+          (sum, item) => sum + item.quantity * item.unitPrice,
+          0
+        );
         const tax = subtotal * 0.1; // 10% tax
         const total = subtotal + tax;
 
@@ -141,35 +173,35 @@ export const pdfGenerator = {
 
         doc
           .fontSize(10)
-          .font('Helvetica')
-          .text('Subtotal:', totalsX, yPosition)
+          .font("Helvetica")
+          .text("Subtotal:", totalsX, yPosition)
           .text(`$${subtotal.toFixed(2)}`, totalsX + 150, yPosition)
-          .text('Tax (10%):', totalsX, yPosition + 20)
+          .text("Tax (10%):", totalsX, yPosition + 20)
           .text(`$${tax.toFixed(2)}`, totalsX + 150, yPosition + 20)
-          .font('Helvetica-Bold')
+          .font("Helvetica-Bold")
           .fontSize(12)
-          .text('TOTAL:', totalsX, yPosition + 45)
+          .text("TOTAL:", totalsX, yPosition + 45)
           .text(`$${total.toFixed(2)}`, totalsX + 150, yPosition + 45);
 
         // Footer
         doc
           .fontSize(8)
-          .font('Helvetica')
-          .text('Thank you for your business!', 50, 750, {
-            align: 'center',
+          .font("Helvetica")
+          .text("Thank you for your business!", 50, 750, {
+            align: "center",
           })
-          .text('Generated on ' + new Date().toLocaleString(), 50, 765, {
-            align: 'center',
+          .text("Generated on " + new Date().toLocaleString(), 50, 765, {
+            align: "center",
           });
 
         // Finalize PDF
         doc.end();
 
-        stream.on('finish', () => {
+        stream.on("finish", () => {
           resolve(filePath);
         });
 
-        stream.on('error', (error) => {
+        stream.on("error", (error) => {
           reject(new Error(`Failed to write PDF: ${error.message}`));
         });
       } catch (error) {
@@ -184,11 +216,11 @@ export const pdfGenerator = {
   deletePDF: async (invoiceNumber) => {
     try {
       const fileName = `invoice-${invoiceNumber}.pdf`;
-      const filePath = path.join(__dirname, '..', '..', 'invoices', fileName);
+      const filePath = path.join(__dirname, "..", "..", "invoices", fileName);
       await fs.unlink(filePath);
       return true;
     } catch (error) {
-      console.error('Error deleting PDF:', error);
+      console.error("Error deleting PDF:", error);
       return false;
     }
   },
@@ -198,6 +230,6 @@ export const pdfGenerator = {
    */
   getPDFPath: (invoiceNumber) => {
     const fileName = `invoice-${invoiceNumber}.pdf`;
-    return path.join(__dirname, '..', '..', 'invoices', fileName);
+    return path.join(__dirname, "..", "..", "invoices", fileName);
   },
 };

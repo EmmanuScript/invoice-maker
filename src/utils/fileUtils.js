@@ -3,8 +3,8 @@
  * Helper functions for file operations
  */
 
-import fs from 'fs/promises';
-import path from 'path';
+import fs from "fs/promises";
+import path from "path";
 
 export const fileUtils = {
   /**
@@ -24,7 +24,7 @@ export const fileUtils = {
    */
   readFile: async (filePath) => {
     try {
-      return await fs.readFile(filePath, 'utf-8');
+      return await fs.readFile(filePath, "utf-8");
     } catch (error) {
       throw new Error(`Failed to read file: ${error.message}`);
     }
@@ -35,7 +35,7 @@ export const fileUtils = {
    */
   writeFile: async (filePath, content) => {
     try {
-      await fs.writeFile(filePath, content, 'utf-8');
+      await fs.writeFile(filePath, content, "utf-8");
     } catch (error) {
       throw new Error(`Failed to write file: ${error.message}`);
     }

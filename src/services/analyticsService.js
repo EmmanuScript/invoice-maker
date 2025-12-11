@@ -1,4 +1,4 @@
-import { invoiceService } from '../services/invoiceService.js';
+import { invoiceService } from "../services/invoiceService.js";
 
 /**
  * Analytics Service
@@ -37,7 +37,9 @@ export const analyticsService = {
   getTotalItems: async () => {
     const invoices = await invoiceService.getAllInvoices();
     return invoices.reduce((sum, inv) => {
-      return sum + inv.items.reduce((itemSum, item) => itemSum + item.quantity, 0);
+      return (
+        sum + inv.items.reduce((itemSum, item) => itemSum + item.quantity, 0)
+      );
     }, 0);
   },
 
@@ -104,7 +106,8 @@ export const analyticsService = {
         }
         itemMap[item.description].count += 1;
         itemMap[item.description].totalQuantity += item.quantity;
-        itemMap[item.description].totalRevenue += item.total || item.quantity * item.unitPrice;
+        itemMap[item.description].totalRevenue +=
+          item.total || item.quantity * item.unitPrice;
       });
     });
 

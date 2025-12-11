@@ -1,6 +1,7 @@
 # API Documentation
 
 ## Base URL
+
 ```
 http://localhost:3000/api
 ```
@@ -14,12 +15,14 @@ http://localhost:3000/api
 **Description:** Uploads a CSV file and parses it into invoice items
 
 **Request:**
+
 - Method: `POST`
 - Content-Type: `multipart/form-data`
 - Body Parameters:
   - `csvFile` (file, required): CSV file with items data
 
 **Response Success (200):**
+
 ```json
 {
   "success": true,
@@ -29,20 +32,21 @@ http://localhost:3000/api
     {
       "description": "Product A",
       "quantity": 2,
-      "unitPrice": 50.00,
-      "total": 100.00
+      "unitPrice": 50.0,
+      "total": 100.0
     },
     {
       "description": "Product B",
       "quantity": 1,
-      "unitPrice": 75.50,
-      "total": 75.50
+      "unitPrice": 75.5,
+      "total": 75.5
     }
   ]
 }
 ```
 
 **Response Error (400/500):**
+
 ```json
 {
   "error": "File must be a CSV file"
@@ -58,9 +62,11 @@ http://localhost:3000/api
 **Description:** Generates a PDF invoice from invoice data
 
 **Request:**
+
 - Method: `POST`
 - Content-Type: `application/json`
 - Body:
+
 ```json
 {
   "customerName": "John Doe",
@@ -69,7 +75,7 @@ http://localhost:3000/api
     {
       "description": "Product A",
       "quantity": 2,
-      "unitPrice": 50.00
+      "unitPrice": 50.0
     }
   ],
   "invoiceNumber": "INV-2025-001",
@@ -78,10 +84,12 @@ http://localhost:3000/api
 ```
 
 **Response Success (200):**
+
 - Returns: PDF file download
 - Header: `Content-Disposition: attachment; filename="invoice-INV-2025-001.pdf"`
 
 **Response Error (400/500):**
+
 ```json
 {
   "error": "Missing required fields: customerName and items array"
@@ -97,9 +105,11 @@ http://localhost:3000/api
 **Description:** Retrieves all generated invoices
 
 **Request:**
+
 - Method: `GET`
 
 **Response Success (200):**
+
 ```json
 {
   "success": true,
@@ -130,11 +140,13 @@ http://localhost:3000/api
 **Description:** Retrieves a specific invoice by ID
 
 **Request:**
+
 - Method: `GET`
 - URL Parameters:
   - `invoiceId` (string, required): UUID of the invoice
 
 **Response Success (200):**
+
 ```json
 {
   "id": "550e8400-e29b-41d4-a716-446655440000",
@@ -151,6 +163,7 @@ http://localhost:3000/api
 ```
 
 **Response Error (404):**
+
 ```json
 {
   "error": "Invoice not found"
@@ -166,11 +179,13 @@ http://localhost:3000/api
 **Description:** Deletes an invoice by ID
 
 **Request:**
+
 - Method: `DELETE`
 - URL Parameters:
   - `invoiceId` (string, required): UUID of the invoice
 
 **Response Success (200):**
+
 ```json
 {
   "success": true,
@@ -179,6 +194,7 @@ http://localhost:3000/api
 ```
 
 **Response Error (404):**
+
 ```json
 {
   "error": "Invoice not found"
@@ -190,6 +206,7 @@ http://localhost:3000/api
 ## Error Responses
 
 ### 400 Bad Request
+
 ```json
 {
   "error": {
@@ -201,6 +218,7 @@ http://localhost:3000/api
 ```
 
 ### 404 Not Found
+
 ```json
 {
   "error": {
@@ -212,6 +230,7 @@ http://localhost:3000/api
 ```
 
 ### 500 Internal Server Error
+
 ```json
 {
   "error": {
@@ -227,6 +246,7 @@ http://localhost:3000/api
 ## CSV File Format Requirements
 
 ### Required Columns
+
 The CSV file must contain at least these three columns (case-insensitive):
 
 1. **Description** (Aliases: `item`, `name`, `product`, `itemname`)
@@ -234,6 +254,7 @@ The CSV file must contain at least these three columns (case-insensitive):
 3. **Unit Price** (Aliases: `price`, `cost`, `unit_price`, `unitcost`)
 
 ### Example CSV Format
+
 ```
 Description,Quantity,Unit Price
 Laptop,1,999.99
@@ -243,6 +264,7 @@ Monitor,2,349.99
 ```
 
 ### Validation Rules
+
 - Description: Non-empty string
 - Quantity: Positive number
 - Unit Price: Non-negative number (>=0)
@@ -252,6 +274,7 @@ Monitor,2,349.99
 ## Rate Limiting
 
 Currently no rate limiting is implemented. For production, consider implementing:
+
 - Request rate limiting
 - File upload size limits
 - API key authentication
@@ -261,6 +284,7 @@ Currently no rate limiting is implemented. For production, consider implementing
 ## Authentication
 
 Currently no authentication is required. For production, add:
+
 - JWT token validation
 - API key authentication
 - User session management
@@ -272,12 +296,14 @@ Currently no authentication is required. For production, add:
 ### cURL Examples
 
 **Upload CSV:**
+
 ```bash
 curl -X POST http://localhost:3000/api/upload-csv \
   -F "csvFile=@items.csv"
 ```
 
 **Generate Invoice:**
+
 ```bash
 curl -X POST http://localhost:3000/api/generate-invoice \
   -H "Content-Type: application/json" \
@@ -294,6 +320,7 @@ curl -X POST http://localhost:3000/api/generate-invoice \
 ```
 
 **Get All Invoices:**
+
 ```bash
 curl http://localhost:3000/api/invoices
 ```

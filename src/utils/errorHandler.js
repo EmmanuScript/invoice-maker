@@ -3,10 +3,10 @@
  * Centralized error handling for the application
  */
 export const errorHandler = (err, req, res, next) => {
-  console.error('Error:', err);
+  console.error("Error:", err);
 
   const status = err.status || 500;
-  const message = err.message || 'Internal Server Error';
+  const message = err.message || "Internal Server Error";
 
   res.status(status).json({
     error: {

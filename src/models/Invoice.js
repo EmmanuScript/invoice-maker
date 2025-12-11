@@ -8,7 +8,7 @@ export class Invoice {
     this.invoiceNumber = data.invoiceNumber;
     this.invoiceDate = data.invoiceDate;
     this.customerName = data.customerName;
-    this.customerEmail = data.customerEmail || '';
+    this.customerEmail = data.customerEmail || "";
     this.items = data.items || [];
     this.total = data.total || 0;
     this.subtotal = data.subtotal || 0;
@@ -24,15 +24,15 @@ export class Invoice {
     const errors = [];
 
     if (!data.invoiceNumber) {
-      errors.push('Invoice number is required');
+      errors.push("Invoice number is required");
     }
 
     if (!data.customerName) {
-      errors.push('Customer name is required');
+      errors.push("Customer name is required");
     }
 
     if (!Array.isArray(data.items) || data.items.length === 0) {
-      errors.push('Items array is required and must not be empty');
+      errors.push("Items array is required and must not be empty");
     } else {
       data.items.forEach((item, index) => {
         if (!item.description) {
@@ -42,7 +42,9 @@ export class Invoice {
           errors.push(`Item ${index + 1}: Quantity must be a positive number`);
         }
         if (item.unitPrice === undefined || item.unitPrice < 0) {
-          errors.push(`Item ${index + 1}: Unit price must be a non-negative number`);
+          errors.push(
+            `Item ${index + 1}: Unit price must be a non-negative number`
+          );
         }
       });
     }
@@ -110,16 +112,22 @@ export class InvoiceItem {
    * Validate item data
    */
   static validate(item) {
-    if (!item.description || typeof item.description !== 'string') {
-      return { isValid: false, error: 'Description must be a non-empty string' };
+    if (!item.description || typeof item.description !== "string") {
+      return {
+        isValid: false,
+        error: "Description must be a non-empty string",
+      };
     }
 
     if (!Number.isFinite(item.quantity) || item.quantity <= 0) {
-      return { isValid: false, error: 'Quantity must be a positive number' };
+      return { isValid: false, error: "Quantity must be a positive number" };
     }
 
     if (!Number.isFinite(item.unitPrice) || item.unitPrice < 0) {
-      return { isValid: false, error: 'Unit price must be a non-negative number' };
+      return {
+        isValid: false,
+        error: "Unit price must be a non-negative number",
+      };
     }
 
     return { isValid: true };

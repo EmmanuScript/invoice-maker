@@ -45,7 +45,7 @@ invoice-maker/
 
 ## Requirements
 
-- Node.js 16+ 
+- Node.js 16+
 - npm or yarn
 
 ## Installation
@@ -77,12 +77,13 @@ The application will be available at `http://localhost:3000`
 
 Your CSV file should contain the following columns:
 
-| Description | Quantity | Unit Price |
-|-------------|----------|-----------|
-| Product Name | 2 | 50.00 |
-| Service | 1 | 100.00 |
+| Description  | Quantity | Unit Price |
+| ------------ | -------- | ---------- |
+| Product Name | 2        | 50.00      |
+| Service      | 1        | 100.00     |
 
 **Supported Column Names:**
+
 - Description: `description`, `item`, `name`, `product`, `itemname`
 - Quantity: `quantity`, `qty`, `amount`, `count`
 - Unit Price: `unitprice`, `price`, `cost`, `unit_price`, `unitcost`
@@ -90,6 +91,7 @@ Your CSV file should contain the following columns:
 ## API Endpoints
 
 ### Upload and Parse CSV
+
 ```
 POST /api/upload-csv
 Content-Type: multipart/form-data
@@ -113,6 +115,7 @@ Response:
 ```
 
 ### Generate Invoice
+
 ```
 POST /api/generate-invoice
 Content-Type: application/json
@@ -136,6 +139,7 @@ Response: PDF file download
 ```
 
 ### Get All Invoices
+
 ```
 GET /api/invoices
 
@@ -148,6 +152,7 @@ Response:
 ```
 
 ### Get Specific Invoice
+
 ```
 GET /api/invoices/:invoiceId
 
@@ -161,6 +166,7 @@ Response:
 ```
 
 ### Delete Invoice
+
 ```
 DELETE /api/invoices/:invoiceId
 
@@ -188,12 +194,14 @@ Response:
 ## Features
 
 ### CSV Parsing
+
 - Automatic column name detection
 - Data type validation
 - Error reporting for invalid rows
 - Support for multiple column name variants
 
 ### PDF Generation
+
 - Professional invoice layout
 - Automatic calculations (subtotal, tax, total)
 - Customer information display
@@ -202,6 +210,7 @@ Response:
 - Timestamp and invoice ID
 
 ### Data Persistence
+
 - JSON-based storage
 - Automatic backup creation
 - Invoice history tracking
@@ -210,6 +219,7 @@ Response:
 ## Error Handling
 
 The application includes comprehensive error handling:
+
 - CSV validation errors
 - File upload errors
 - PDF generation errors
@@ -229,6 +239,7 @@ All errors are logged and returned with descriptive messages.
 ## Development
 
 ### Code Statistics
+
 - **Files**: 18+
 - **Lines of Code**: 500+
 - **Modular Architecture**: Service, Controller, Route separation
@@ -236,6 +247,7 @@ All errors are logged and returned with descriptive messages.
 - **Validation**: Multi-level validation for all inputs
 
 ### Running Tests
+
 ```bash
 npm test
 ```

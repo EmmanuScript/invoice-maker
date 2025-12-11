@@ -36,6 +36,7 @@ Currently allows all origins. For production, configure CORS in src/index.js
 Uses JSON file-based storage at `./data/invoices.json`
 
 For production deployment, consider migrating to:
+
 - MongoDB
 - PostgreSQL
 - MySQL

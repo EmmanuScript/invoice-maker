@@ -1,12 +1,18 @@
-import fs from 'fs/promises';
-import path from 'path';
-import { v4 as uuidv4 } from 'uuid';
-import { fileURLToPath } from 'url';
+import fs from "fs/promises";
+import path from "path";
+import { v4 as uuidv4 } from "uuid";
+import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const INVOICES_DB_PATH = path.join(__dirname, '..', '..', 'data', 'invoices.json');
+const INVOICES_DB_PATH = path.join(
+  __dirname,
+  "..",
+  "..",
+  "data",
+  "invoices.json"
+);
 
 /**
  * Invoice Service
@@ -17,7 +23,7 @@ export const invoiceService = {
    * Ensure data directory exists
    */
   ensureDataDir: async () => {
-    const dataDir = path.join(__dirname, '..', '..', 'data');
+    const dataDir = path.join(__dirname, "..", "..", "data");
     try {
       await fs.access(dataDir);
     } catch {
@@ -43,10 +49,10 @@ export const invoiceService = {
   loadInvoices: async () => {
     try {
       await invoiceService.initializeDatabase();
-      const data = await fs.readFile(INVOICES_DB_PATH, 'utf-8');
+      const data = await fs.readFile(INVOICES_DB_PATH, "utf-8");
       return JSON.parse(data) || [];
     } catch (error) {
-      console.error('Error loading invoices:', error);
+      console.error("Error loading invoices:", error);
       return [];
     }
   },

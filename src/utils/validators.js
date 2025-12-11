@@ -17,7 +17,7 @@ export const validators = {
    */
   isValidPhone: (phone) => {
     const phoneRegex = /^[\d\s\-\+\(\)]+$/;
-    return phoneRegex.test(phone) && phone.replace(/\D/g, '').length >= 10;
+    return phoneRegex.test(phone) && phone.replace(/\D/g, "").length >= 10;
   },
 
   /**
@@ -39,14 +39,16 @@ export const validators = {
    * Validate invoice number format
    */
   isValidInvoiceNumber: (invoiceNumber) => {
-    return typeof invoiceNumber === 'string' && invoiceNumber.length > 0;
+    return typeof invoiceNumber === "string" && invoiceNumber.length > 0;
   },
 
   /**
    * Validate customer name
    */
   isValidCustomerName: (name) => {
-    return typeof name === 'string' && name.trim().length > 0 && name.length <= 255;
+    return (
+      typeof name === "string" && name.trim().length > 0 && name.length <= 255
+    );
   },
 
   /**
@@ -59,7 +61,7 @@ export const validators = {
 
     return items.every((item) => {
       return (
-        typeof item.description === 'string' &&
+        typeof item.description === "string" &&
         item.description.trim().length > 0 &&
         Number.isFinite(item.quantity) &&
         item.quantity > 0 &&
@@ -73,7 +75,7 @@ export const validators = {
    * Sanitize string input
    */
   sanitizeString: (str) => {
-    if (typeof str !== 'string') return '';
+    if (typeof str !== "string") return "";
     return str.trim().substring(0, 1000); // Limit to 1000 chars
   },
 

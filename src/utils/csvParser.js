@@ -1,5 +1,5 @@
-import csv from 'csv-parser';
-import { Readable } from 'stream';
+import csv from "csv-parser";
+import { Readable } from "stream";
 
 /**
  * CSV Parser Utility
@@ -23,7 +23,7 @@ export const csvParser = {
             mapHeaders: ({ header }) => header.trim().toLowerCase(),
           })
         )
-        .on('data', (row, index) => {
+        .on("data", (row, index) => {
           try {
             const rowNum = index + 2; // +2 because index starts at 0 and row 1 is header
 
@@ -36,11 +36,7 @@ export const csvParser = {
               row.itemname ||
               null;
             const quantity =
-              row.quantity ||
-              row.qty ||
-              row.amount ||
-              row.count ||
-              null;
+              row.quantity || row.qty || row.amount || row.count || null;
             const unitPrice =
               row.unitprice ||
               row.price ||
@@ -51,19 +47,25 @@ export const csvParser = {
 
             // Validate required fields
             if (!description) {
-              errors.push(`Row ${rowNum}: Missing description/item/name column`);
+              errors.push(
+                `Row ${rowNum}: Missing description/item/name column`
+              );
               return;
             }
 
             const qty = parseFloat(quantity);
             if (isNaN(qty) || qty <= 0) {
-              errors.push(`Row ${rowNum}: Invalid quantity "${quantity}". Must be a positive number.`);
+              errors.push(
+                `Row ${rowNum}: Invalid quantity "${quantity}". Must be a positive number.`
+              );
               return;
             }
 
             const price = parseFloat(unitPrice);
             if (isNaN(price) || price < 0) {
-              errors.push(`Row ${rowNum}: Invalid unitPrice "${unitPrice}". Must be a non-negative number.`);
+              errors.push(
+                `Row ${rowNum}: Invalid unitPrice "${unitPrice}". Must be a non-negative number.`
+              );
               return;
             }
 
@@ -77,16 +79,16 @@ export const csvParser = {
             errors.push(`Row parsing error: ${error.message}`);
           }
         })
-        .on('end', () => {
+        .on("end", () => {
           if (errors.length > 0) {
-            reject(new Error(`CSV Parsing Errors:\n${errors.join('\n')}`));
+            reject(new Error(`CSV Parsing Errors:\n${errors.join("\n")}`));
           } else if (items.length === 0) {
-            reject(new Error('No valid items found in CSV file'));
+            reject(new Error("No valid items found in CSV file"));
           } else {
             resolve(items);
           }
         })
-        .on('error', (error) => {
+        .on("error", (error) => {
           reject(new Error(`CSV parsing failed: ${error.message}`));
         });
     });
@@ -97,24 +99,26 @@ export const csvParser = {
    */
   validateItems: (items) => {
     if (!Array.isArray(items) || items.length === 0) {
-      throw new Error('Items must be a non-empty array');
+      throw new Error("Items must be a non-empty array");
     }
 
     const errors = [];
     items.forEach((item, index) => {
-      if (!item.description || typeof item.description !== 'string') {
+      if (!item.description || typeof item.description !== "string") {
         errors.push(`Item ${index + 1}: Invalid or missing description`);
       }
-      if (typeof item.quantity !== 'number' || item.quantity <= 0) {
+      if (typeof item.quantity !== "number" || item.quantity <= 0) {
         errors.push(`Item ${index + 1}: Quantity must be a positive number`);
       }
-      if (typeof item.unitPrice !== 'number' || item.unitPrice < 0) {
-        errors.push(`Item ${index + 1}: Unit price must be a non-negative number`);
+      if (typeof item.unitPrice !== "number" || item.unitPrice < 0) {
+        errors.push(
+          `Item ${index + 1}: Unit price must be a non-negative number`
+        );
       }
     });
 
     if (errors.length > 0) {
-      throw new Error(`Validation errors:\n${errors.join('\n')}`);
+      throw new Error(`Validation errors:\n${errors.join("\n")}`);
     }
 
     return true;
@@ -126,7 +130,10 @@ export const csvParser = {
   calculateTotals: (items) => {
     csvParser.validateItems(items);
 
-    const subtotal = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
+    const subtotal = items.reduce(
+      (sum, item) => sum + item.quantity * item.unitPrice,
+      0
+    );
     const tax = subtotal * 0.1; // 10% tax
     const total = subtotal + tax;
 

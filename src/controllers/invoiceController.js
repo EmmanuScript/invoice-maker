@@ -1,8 +1,8 @@
-import { invoiceService } from '../services/invoiceService.js';
-import { csvParser } from '../utils/csvParser.js';
-import { pdfGenerator } from '../utils/pdfGenerator.js';
-import fs from 'fs/promises';
-import path from 'path';
+import { invoiceService } from "../services/invoiceService.js";
+import { csvParser } from "../utils/csvParser.js";
+import { pdfGenerator } from "../utils/pdfGenerator.js";
+import fs from "fs/promises";
+import path from "path";
 
 /**
  * Invoice Controller
@@ -15,32 +15,37 @@ export const invoiceController = {
   uploadCSV: async (req, res) => {
     try {
       if (!req.file) {
-        return res.status(400).json({ error: 'No file uploaded' });
+        return res.status(400).json({ error: "No file uploaded" });
       }
 
-      if (!req.file.mimetype.includes('csv') && !req.file.originalname.endsWith('.csv')) {
+      if (
+        !req.file.mimetype.includes("csv") &&
+        !req.file.originalname.endsWith(".csv")
+      ) {
         await fs.unlink(req.file.path);
-        return res.status(400).json({ error: 'File must be a CSV file' });
+        return res.status(400).json({ error: "File must be a CSV file" });
       }
 
-      const fileContent = await fs.readFile(req.file.path, 'utf-8');
+      const fileContent = await fs.readFile(req.file.path, "utf-8");
       await fs.unlink(req.file.path);
 
       const items = await csvParser.parseCSV(fileContent);
 
       if (!items || items.length === 0) {
-        return res.status(400).json({ error: 'CSV file is empty or invalid' });
+        return res.status(400).json({ error: "CSV file is empty or invalid" });
       }
 
       res.json({
         success: true,
-        message: 'CSV file processed successfully',
+        message: "CSV file processed successfully",
         itemsCount: items.length,
         items: items,
       });
     } catch (error) {
-      console.error('Error uploading CSV:', error);
-      res.status(500).json({ error: error.message || 'Failed to process CSV file' });
+      console.error("Error uploading CSV:", error);
+      res
+        .status(500)
+        .json({ error: error.message || "Failed to process CSV file" });
     }
   },
 
@@ -49,19 +54,29 @@ export const invoiceController = {
    */
   generateInvoice: async (req, res) => {
     try {
-      const { customerName, customerEmail, items, invoiceNumber, invoiceDate } = req.body;
+      const { customerName, customerEmail, items, invoiceNumber, invoiceDate } =
+        req.body;
 
-      if (!customerName || !items || !Array.isArray(items) || items.length === 0) {
+      if (
+        !customerName ||
+        !items ||
+        !Array.isArray(items) ||
+        items.length === 0
+      ) {
         return res.status(400).json({
-          error: 'Missing required fields: customerName and items array',
+          error: "Missing required fields: customerName and items array",
         });
       }
 
       // Validate items structure
       for (const item of items) {
-        if (!item.description || item.quantity === undefined || item.unitPrice === undefined) {
+        if (
+          !item.description ||
+          item.quantity === undefined ||
+          item.unitPrice === undefined
+        ) {
           return res.status(400).json({
-            error: 'Each item must have description, quantity, and unitPrice',
+            error: "Each item must have description, quantity, and unitPrice",
           });
         }
       }
@@ -71,7 +86,7 @@ export const invoiceController = {
         customerEmail,
         items,
         invoiceNumber: invoiceNumber || `INV-${Date.now()}`,
-        invoiceDate: invoiceDate || new Date().toISOString().split('T')[0],
+        invoiceDate: invoiceDate || new Date().toISOString().split("T")[0],
       };
 
       // Save invoice to database/storage
@@ -81,14 +96,20 @@ export const invoiceController = {
       const pdfPath = await pdfGenerator.generatePDF(savedInvoice);
 
       // Send PDF file
-      res.download(pdfPath, `invoice-${savedInvoice.invoiceNumber}.pdf`, (err) => {
-        if (err) {
-          console.error('Error downloading file:', err);
+      res.download(
+        pdfPath,
+        `invoice-${savedInvoice.invoiceNumber}.pdf`,
+        (err) => {
+          if (err) {
+            console.error("Error downloading file:", err);
+          }
         }
-      });
+      );
     } catch (error) {
-      console.error('Error generating invoice:', error);
-      res.status(500).json({ error: error.message || 'Failed to generate invoice' });
+      console.error("Error generating invoice:", error);
+      res
+        .status(500)
+        .json({ error: error.message || "Failed to generate invoice" });
     }
   },
 
@@ -102,13 +123,15 @@ export const invoiceController = {
       const invoice = await invoiceService.getInvoiceById(invoiceId);
 
       if (!invoice) {
-        return res.status(404).json({ error: 'Invoice not found' });
+        return res.status(404).json({ error: "Invoice not found" });
       }
 
       res.json(invoice);
     } catch (error) {
-      console.error('Error retrieving invoice:', error);
-      res.status(500).json({ error: error.message || 'Failed to retrieve invoice' });
+      console.error("Error retrieving invoice:", error);
+      res
+        .status(500)
+        .json({ error: error.message || "Failed to retrieve invoice" });
     }
   },
 
@@ -124,8 +147,10 @@ export const invoiceController = {
         invoices: invoices,
       });
     } catch (error) {
-      console.error('Error retrieving invoices:', error);
-      res.status(500).json({ error: error.message || 'Failed to retrieve invoices' });
+      console.error("Error retrieving invoices:", error);
+      res
+        .status(500)
+        .json({ error: error.message || "Failed to retrieve invoices" });
     }
   },
 
@@ -139,16 +164,18 @@ export const invoiceController = {
       const deleted = await invoiceService.deleteInvoice(invoiceId);
 
       if (!deleted) {
-        return res.status(404).json({ error: 'Invoice not found' });
+        return res.status(404).json({ error: "Invoice not found" });
       }
 
       res.json({
         success: true,
-        message: 'Invoice deleted successfully',
+        message: "Invoice deleted successfully",
       });
     } catch (error) {
-      console.error('Error deleting invoice:', error);
-      res.status(500).json({ error: error.message || 'Failed to delete invoice' });
+      console.error("Error deleting invoice:", error);
+      res
+        .status(500)
+        .json({ error: error.message || "Failed to delete invoice" });
     }
   },
 };
