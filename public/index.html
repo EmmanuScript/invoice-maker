@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Maker - Generate Invoices from CSV</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Invoice Generator</h1>
+            <p class="subtitle">Create professional invoices from CSV files</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Tab Navigation -->
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab('upload')">Upload & Generate</button>
+                <button class="tab-button" onclick="switchTab('invoices')">View Invoices</button>
+            </div>
+
+            <!-- Upload Tab -->
+            <div id="upload" class="tab-content active">
+                <div class="section">
+                    <h2>Step 1: Upload CSV File</h2>
+                    <p class="section-description">Upload a CSV file with the following columns: <strong>Description</strong>, <strong>Quantity</strong>, and <strong>Unit Price</strong></p>
+                    
+                    <div class="file-input-wrapper">
+                        <input type="file" id="csvFile" accept=".csv" aria-label="CSV file input">
+                        <label for="csvFile" class="file-label">Choose CSV File</label>
+                    </div>
+
+                    <div id="fileInfo" class="file-info" style="display: none;">
+                        <p>✓ <span id="fileName"></span></p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="uploadCSV()" id="uploadBtn">Upload & Parse CSV</button>
+                    
+                    <div id="csvError" class="error" style="display: none;"></div>
+                    <div id="csvSuccess" class="success" style="display: none;"></div>
+                </div>
+
+                <!-- Items Preview -->
+                <div class="section" id="itemsPreview" style="display: none;">
+                    <h2>Step 2: Review Items</h2>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" style="text-align: right; font-weight: bold;">Grand Total:</td>
+                                <td id="grandTotal">$0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Customer Info -->
+                <div class="section" id="customerInfo" style="display: none;">
+                    <h2>Step 3: Customer Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="customerName">Customer Name *</label>
+                        <input type="text" id="customerName" placeholder="Enter customer name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerEmail">Customer Email</label>
+                        <input type="email" id="customerEmail" placeholder="customer@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="invoiceNumber">Invoice Number</label>
+                        <input type="text" id="invoiceNumber" placeholder="e.g., INV-2025-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="invoiceDate">Invoice Date</label>
+                        <input type="date" id="invoiceDate">
+                    </div>
+
+                    <button class="btn btn-success" onclick="generateInvoice()">Generate Invoice PDF</button>
+                    <button class="btn btn-secondary" onclick="resetForm()">Start Over</button>
+                    
+                    <div id="generateError" class="error" style="display: none;"></div>
+                    <div id="generateSuccess" class="success" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Invoices Tab -->
+            <div id="invoices" class="tab-content">
+                <div class="section">
+                    <h2>Generated Invoices</h2>
+                    <button class="btn btn-secondary" onclick="loadInvoices()">Refresh List</button>
+                    
+                    <div id="invoicesList" class="invoices-list">
+                        <p>Loading invoices...</p>
+                    </div>
+                    
+                    <div id="invoicesError" class="error" style="display: none;"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Invoice Maker. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
